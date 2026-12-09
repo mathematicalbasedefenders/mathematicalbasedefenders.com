@@ -1,6 +1,6 @@
 {
   "name": "mathematicalbasedefenders.com",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "description": "Website for Mathematical Base Defenders.",
   "main": "app.js",
   "scripts": {
