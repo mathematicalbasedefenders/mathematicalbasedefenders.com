@@ -1,6 +1,6 @@
 {
   "name": "mathematicalbasedefenders.com",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "description": "Website for Mathematical Base Defenders.",
   "main": "app.js",
   "scripts": {
@@ -35,8 +35,7 @@
     "lodash": "^4.17.21",
     "markdown-it": "^14.1.1",
     "mongo-sanitize": "^1.1.0",
-    "mongodb": "^3.7.4",
-    "mongoose": "^6.8.3",
+    "mongoose": "^9.13.3",
     "mongoose-query-parser": "^1.2.1",
     "mpath": "^0.8.4",
     "node-fetch": "^2.6.9",
@@ -54,7 +53,6 @@
   },
   "homepage": "https://github.com/mistertfy64/mathematicalbasedefenders.com#readme",
   "devDependencies": {
-    "@shelf/jest-mongodb": "^1.2.0",
     "@types/bcrypt": "^5.0.0",
     "@types/body-parser": "^1.19.2",
     "@types/chai": "^5.0.0",
@@ -83,7 +81,7 @@
     "eslint-plugin-n": "^15.3.0",
     "eslint-plugin-promise": "^6.0.1",
     "mocha": "^12.0.3",
-    "mongodb-memory-server": "^10.4.1",
+    "mongodb-memory-server": "^12.0.0",
     "tsx": "^4.19.1"
   }
 }
