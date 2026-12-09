@@ -69,7 +69,7 @@ export default class PendingUserRepository {
       hashedPassword: hashedPassword,
       emailConfirmationLink: `${domain}/confirm-email-address?email=${hashedEmailAddress}&code=${emailConfirmationCode}`,
       emailConfirmationCode: hashedEmailConfirmationCode,
-      expiresAt: new Date(Date.now() + 1800000).getTime(),
+      expiresAt: new Date(Date.now() + 1800000),
       hashedEmailAddress: hashedEmailAddress
     };
 
