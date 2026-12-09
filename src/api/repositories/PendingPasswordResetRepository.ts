@@ -113,7 +113,7 @@ export default class PendingPasswordResetRepository {
       passwordResetConfirmationLink: `${domain}/change-password?email=${hashedEmail}&code=${emailConfirmationCode}`,
       passwordResetConfirmationCode: hashedEmailConfirmationCode,
       userID: existing._id,
-      expiresAt: new Date(Date.now() + 1800000).getTime(),
+      expiresAt: new Date(Date.now() + 1800000),
       hashedEmailAddress: hashedEmail
     };
 
