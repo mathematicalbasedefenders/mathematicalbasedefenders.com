@@ -32,7 +32,7 @@ h1 {
 
 #leaderboards-table,
 #leaderboards-table thead tr th,
-.leaderboards__record td {
+#leaderboards-table tbody tr {
   border-top: 2px solid #000000;
   border-bottom: 2px solid #000000;
   border-collapse: collapse;
@@ -77,6 +77,19 @@ th {
 #leaderboards-table .rank__score {
   font-weight: 600;
   width: 25%;
+}
+
+#leaderboards-table .rank__time-since-record {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+}
+
+#leaderboards-table .rank__time-since-record .font-size--small {
+  font-size: 0.875rem;
 }
 
 .center-align {
