@@ -15,11 +15,11 @@
   margin: 0 auto;
   max-width: 1024px;
   width: 80%;
+  gap: 12px;
 }
 
 #top-navbar nav div {
   display: flex;
-  margin: 0 8px;
-  padding: 8px 4px;
+  padding: 8px 0px;
   justify-content: space-between;
 }
