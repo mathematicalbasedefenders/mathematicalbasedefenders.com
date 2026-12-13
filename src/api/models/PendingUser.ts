@@ -8,11 +8,8 @@ interface PendingUserInterface {
   emailConfirmationLink: string;
   emailConfirmationCode: string;
   hashedEmailAddress: string;
-  expiresAt: {
-    type: Date;
-    default: Date;
-    expires: number;
-  };
+  expiresAt: Date;
+  [key: string]: any;
 }
 
 interface PendingUserModel extends mongoose.Model<PendingUserInterface> {}
@@ -44,7 +41,7 @@ PendingUserSchema.static(
   "findUserAndCode",
   async function (email: string, confirmationCode: string) {
     // could be none, if none exists.
-    let user: unknown = await this.find({
+    const user: unknown = await this.findOne({
       $and: [
         { emailAddress: email },
         { emailConfirmationCode: confirmationCode }

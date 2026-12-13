@@ -6,15 +6,10 @@ interface PendingPasswordResetInterface {
   passwordResetConfirmationCode: string;
   hashedEmailAddress: string;
   userID: string;
-  expiresAt: {
-    type: Date;
-    default: Date;
-    expires: number;
-  };
+  expiresAt: Date;
 }
 
-interface PendingPasswordResetModel
-  extends mongoose.Model<PendingPasswordResetInterface> {}
+interface PendingPasswordResetModel extends mongoose.Model<PendingPasswordResetInterface> {}
 
 const PendingPasswordResetSchema = new mongoose.Schema<
   PendingPasswordResetInterface,
