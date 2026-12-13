@@ -66,9 +66,46 @@ function convertToRelativeTime(x: number) {
   duration.milliseconds = Math.floor(remaining);
   return duration;
 }
+/**
+ * Converts time in milliseconds in the format of x{d,h,m,s}, to
+ *  display in the leaderboards.
+ *  @params milliseconds THe number of milliseconds to convert to leaderboards
+ * format.
+ *  @ returns The array showing the number and the unit.
+ */
+function formatToLeaderboardsTime(milliseconds: number): [number, string] {
+  const ONE_DAY = 24 * 60 * 60 * 1000;
+  const ONE_HOUR = 60 * 60 * 1000;
+  const ONE_MINUTE = 60 * 1000;
+  const ONE_SECOND = 1000;
+
+  if (milliseconds >= ONE_DAY) {
+    const number = Math.floor(milliseconds / ONE_DAY);
+    return [number, "d"];
+  }
+
+  if (milliseconds >= ONE_HOUR) {
+    const number = Math.floor(milliseconds / ONE_HOUR);
+    return [number, "h"];
+  }
+
+  if (milliseconds >= ONE_MINUTE) {
+    const number = Math.floor(milliseconds / ONE_MINUTE);
+    return [number, "m"];
+  }
+
+  if (milliseconds >= ONE_SECOND) {
+    const number = Math.floor(milliseconds / ONE_SECOND);
+    return [number, "s"];
+  }
+
+  const number = Math.floor(milliseconds);
+  return [number, "ms"];
+}
 
 /**
- * Converts time in milliseconds to a X:YY.ZZZ format, which is more human readable.
+ * Converts time in milliseconds to a X:YY.ZZZ format, which is more human
+ * readable.
  * @param milliseconds The number of milliseconds to convert into "clock" format
  * @returns The X:YY.ZZZ format of the amount of milliseconds.
  */
@@ -86,4 +123,4 @@ function millisecondsToTime(milliseconds: number) {
   return `${m}:${s}.${ms}`;
 }
 
-export { addCommasToNumber, formatToRelativeTime, millisecondsToTime };
+export { addCommasToNumber, formatToRelativeTime, formatToLeaderboardsTime, millisecondsToTime };

@@ -8,7 +8,12 @@
       <%=record?.username%>
     </a>
   </td>
-  <td><%=record.statistics.timeSinceRecord%></td>
+  <td class="rank__time-since-record">
+    <%=record.statistics.timeSinceRecordNumber%>
+    <span class="font-size--small">
+      <%=record.statistics.timeSinceRecordUnit%>
+    </span>
+  </td>
   <td><%=record.statistics.time%></td>
   <td title="<%=record.statistics.enemiesCreated.toLocaleString("en-US")%> enemies spawned"><%=record.statistics.enemiesKilled.toLocaleString("en-US")%></td>
   <td><%=(record.statistics.actionsPerformed / record.statistics.timeInMilliseconds*60000).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3})%></td>
