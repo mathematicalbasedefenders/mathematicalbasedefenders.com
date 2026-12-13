@@ -11,12 +11,12 @@
   <%- include("../partials/header.ejs") %>
   <main>
     <div id="leaderboards">
+      <div id="leaderboards-header">
       <h1>Leaderboards: <%-mode%> Singleplayer </h1>
-      <hr>
-      <div class="center-align">
-        <a href="/leaderboards/easy">Easy Singleplayer</a>
-        |
-        <a href="/leaderboards/standard">Standard Singleplayer</a>
+        <div class="text--align-right">
+          <a href="/leaderboards/easy">Easy Singleplayer</a>
+          <a href="/leaderboards/standard">Standard Singleplayer</a>
+        </div>
       </div>
       <hr>
       <div id="leaderboards-table__container">

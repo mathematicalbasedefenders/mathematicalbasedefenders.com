@@ -38,6 +38,13 @@ h1 {
   border-collapse: collapse;
 }
 
+#leaderboards-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
 .rank--unclaimed {
   opacity: 0.5;
 }
