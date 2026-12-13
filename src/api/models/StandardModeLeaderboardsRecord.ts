@@ -11,8 +11,7 @@ interface StandardModeLeaderboardsRecordInterface {
   actionsPerformed: number;
 }
 
-interface StandardModeLeaderboardsRecordModel
-  extends mongoose.Model<StandardModeLeaderboardsRecordInterface> {
+interface StandardModeLeaderboardsRecordModel extends mongoose.Model<StandardModeLeaderboardsRecordInterface> {
   getAll(): Promise<StandardModeLeaderboardsRecordInterface>;
 }
 

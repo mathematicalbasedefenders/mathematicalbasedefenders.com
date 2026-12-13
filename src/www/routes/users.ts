@@ -149,14 +149,16 @@ function relativeFormatTimes(data: any) {
     ?.personalBestScoreOnStandardSingleplayerMode?.scoreSubmissionDateAndTime
     ? Date.now() -
       new Date(
-        data.statistics.personalBestScoreOnStandardSingleplayerMode.scoreSubmissionDateAndTime
+        data.statistics.personalBestScoreOnStandardSingleplayerMode
+          .scoreSubmissionDateAndTime
       ).getTime()
     : null;
   const timeSinceEasyPB = data?.statistics
     ?.personalBestScoreOnEasySingleplayerMode?.scoreSubmissionDateAndTime
     ? Date.now() -
       new Date(
-        data.statistics.personalBestScoreOnEasySingleplayerMode.scoreSubmissionDateAndTime
+        data.statistics.personalBestScoreOnEasySingleplayerMode
+          .scoreSubmissionDateAndTime
       ).getTime()
     : null;
   return [timeSinceJoin, timeSinceStandardPB, timeSinceEasyPB];

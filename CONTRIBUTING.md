@@ -14,11 +14,11 @@ For technical people, reading the [Contributing by Helping Development](#contrib
 For rich people, reading the [Contributing by Donating](#contributing-by-donating) section is recommended.
 
 Table of Contents
- - [Contributing by Observing](#contributing-by-observing)
- - [Contributing by Helping Development](#contributing-by-helping-development)
- - [Contributing by Donating](#contributing-by-donating)
- - [Contacting the Game Master](#contacting-the-game-master)
 
+- [Contributing by Observing](#contributing-by-observing)
+- [Contributing by Helping Development](#contributing-by-helping-development)
+- [Contributing by Donating](#contributing-by-donating)
+- [Contacting the Game Master](#contacting-the-game-master)
 
 ## Contributing by Observing
 
@@ -33,7 +33,7 @@ ill rewrite this later lol, just do whatever you want - ill decide for myself if
 ## Contributing by Donating
 
 Mathematical Base Defenders is a one person project. Therefore, contributions are welcome. But if you are feeling extremely nice and would want to support the Game Master financially directly, feel free to donate to his [Patreon](https://patreon.com/mistertfy64).
- 
+
 ## Contacting the Game Master
 
 If you have any questions or would like to contact the Game Master directly, feel free to get contact information on his personal website ([https://mistertfy64.com](https://mistertfy64.com)) or join the game's Discord Server (link on official website).

@@ -74,15 +74,17 @@ describe("LeaderboardsRepository", function () {
       const data = result.data as LeaderboardEntry[];
 
       result.success.should.equal(true);
-      data.map((entry) => entry.username).should.deep.equal([
-        getMockUserUsername(3),
-        getMockUserUsername(2),
-        getMockUserUsername(1)
-      ]);
+      data
+        .map((entry) => entry.username)
+        .should.deep.equal([
+          getMockUserUsername(3),
+          getMockUserUsername(2),
+          getMockUserUsername(1)
+        ]);
       data.map((entry) => entry.rank).should.deep.equal([1, 2, 3]);
-      data.map((entry) => entry.statistics.score).should.deep.equal([
-        200, 200, 100
-      ]);
+      data
+        .map((entry) => entry.statistics.score)
+        .should.deep.equal([200, 200, 100]);
     });
 
     it("should return status code 500 if scores cannot be loaded", async function () {
@@ -133,10 +135,9 @@ describe("LeaderboardsRepository", function () {
 
       result.success.should.equal(true);
       result.statusCode.should.equal(200);
-      data.map((entry) => entry.username).should.deep.equal([
-        getMockUserUsername(3),
-        getMockUserUsername(2)
-      ]);
+      data
+        .map((entry) => entry.username)
+        .should.deep.equal([getMockUserUsername(3), getMockUserUsername(2)]);
       data.map((entry) => entry.rank).should.deep.equal([1, 2]);
     });
 

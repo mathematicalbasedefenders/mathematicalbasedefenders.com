@@ -123,4 +123,9 @@ function millisecondsToTime(milliseconds: number) {
   return `${m}:${s}.${ms}`;
 }
 
-export { addCommasToNumber, formatToRelativeTime, formatToLeaderboardsTime, millisecondsToTime };
+export {
+  addCommasToNumber,
+  formatToRelativeTime,
+  formatToLeaderboardsTime,
+  millisecondsToTime
+};
