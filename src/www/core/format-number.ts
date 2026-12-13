@@ -1,12 +1,5 @@
 import { log } from "./log";
 
-const DAYS_IN_A_YEAR = 365.25;
-const YEAR_DIVISOR = DAYS_IN_A_YEAR * 24 * 60 * 60 * 1000;
-const DAY_DIVISOR = 24 * 60 * 60 * 1000;
-const HOUR_DIVISOR = 60 * 60 * 1000;
-const MINUTE_DIVISOR = 60 * 1000;
-const SECOND_DIVISOR = 1000;
-
 function addCommasToNumber(x: number) {
   return x.toLocaleString("en-US");
 }
@@ -25,18 +18,8 @@ function formatToRelativeTime(
   }
   let toReturn = "";
   let unitsLeft = precision;
-  const duration: { [key: string]: number } = convertToRelativeTime(
-    x,
-    countYears
-  );
-  const units = [
-    "years",
-    "days",
-    "hours",
-    "minutes",
-    "seconds",
-    "milliseconds"
-  ];
+  const duration: { [key: string]: number } = convertToRelativeTime(x);
+  const units = ["days", "hours", "minutes", "seconds", "milliseconds"];
   for (const unit of units) {
     if (duration[unit] > 0) {
       const quantity = addCommasToNumber(duration[unit]);
@@ -57,7 +40,12 @@ function formatToRelativeTime(
   return toReturn;
 }
 
-function convertToRelativeTime(x: number, countYears: boolean) {
+function convertToRelativeTime(x: number) {
+  const DAY_DIVISOR = 24 * 60 * 60 * 1000;
+  const HOUR_DIVISOR = 60 * 60 * 1000;
+  const MINUTE_DIVISOR = 60 * 1000;
+  const SECOND_DIVISOR = 1000;
+
   let remaining = x;
   const duration = {
     years: 0,
@@ -67,10 +55,6 @@ function convertToRelativeTime(x: number, countYears: boolean) {
     seconds: 0,
     milliseconds: 0
   };
-  if (countYears) {
-    duration.years = Math.floor(remaining / YEAR_DIVISOR);
-    remaining -= duration.years * YEAR_DIVISOR;
-  }
   duration.days = Math.floor(remaining / DAY_DIVISOR);
   remaining -= duration.days * DAY_DIVISOR;
   duration.hours = Math.floor(remaining / HOUR_DIVISOR);

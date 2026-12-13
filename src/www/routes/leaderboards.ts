@@ -4,7 +4,8 @@ const fetch = require("node-fetch");
 
 import _ from "lodash";
 import {
-  formatToRelativeTime,
+  addCommasToNumber,
+  formatToLeaderboardsTime,
   millisecondsToTime
 } from "../core/format-number";
 import { apiBaseURL } from "../server";
@@ -16,7 +17,8 @@ interface LeaderboardsRecord {
     timeInMilliseconds: number;
     scoreSubmissionDateAndTime: Date | string;
     time: string;
-    timeSinceRecord: string;
+    timeSinceRecordNumber: string | number;
+    timeSinceRecordUnit: string;
   };
 }
 
@@ -49,13 +51,18 @@ router.get("/leaderboards/:mode", async (request, response) => {
       record.statistics.time = millisecondsToTime(
         record.statistics.timeInMilliseconds
       );
+
       const recordSetOn = new Date(
         record.statistics.scoreSubmissionDateAndTime
       ).getTime();
-      record.statistics.timeSinceRecord = formatToRelativeTime(
-        Date.now() - recordSetOn,
-        1,
-        false
+
+      [
+        record.statistics.timeSinceRecordNumber,
+        record.statistics.timeSinceRecordUnit
+      ] = formatToLeaderboardsTime(Date.now() - recordSetOn);
+
+      record.statistics.timeSinceRecordNumber = addCommasToNumber(
+        record.statistics.timeSinceRecordNumber
       );
       record.color = getRank(record.membership).color;
     });
