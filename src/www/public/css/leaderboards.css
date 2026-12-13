@@ -83,7 +83,6 @@ th {
 #leaderboards-table .rank__in-game-time,
 #leaderboards-table .rank__enemies,
 #leaderboards-table .rank__actions-per-minute .font-size--small {
-  width: 100%;
   box-sizing: border-box;
   border: 0;
 }
