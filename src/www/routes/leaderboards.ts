@@ -16,7 +16,8 @@ interface LeaderboardsRecord {
   statistics: {
     timeInMilliseconds: number;
     scoreSubmissionDateAndTime: Date | string;
-    time: string;
+    inGameTimeSeconds: string | number;
+    inGameTimeMilliseconds: string | number;
     timeSinceRecordNumber: string | number;
     timeSinceRecordUnit: string;
   };
@@ -48,8 +49,17 @@ router.get("/leaderboards/:mode", async (request, response) => {
 
     const data = responseJSON.data;
     data.map((record: LeaderboardsRecord) => {
-      record.statistics.time = millisecondsToTime(
+      const inGameTime = millisecondsToTime(
         record.statistics.timeInMilliseconds
+      );
+
+      record.statistics.inGameTimeSeconds = inGameTime.substring(
+        0,
+        inGameTime.indexOf(".")
+      );
+
+      record.statistics.inGameTimeMilliseconds = inGameTime.substring(
+        inGameTime.indexOf(".") + 1
       );
 
       const recordSetOn = new Date(
