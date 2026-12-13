@@ -24,6 +24,14 @@ main {
   min-height: 100vh;
 }
 
+.text--align-left {
+  text-align: left;
+}
+
+.text--align-right {
+  text-align: right;
+}
+
 .text--center-align {
   text-align: center;
 }
