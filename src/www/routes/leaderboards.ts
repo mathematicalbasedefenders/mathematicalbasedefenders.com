@@ -15,6 +15,9 @@ interface LeaderboardsRecord {
   color: string;
   statistics: {
     timeInMilliseconds: number;
+    actionsPerformed: number;
+    actionsPerMinuteWhole: string;
+    actionsPerMinuteFractional: string;
     scoreSubmissionDateAndTime: Date | string;
     inGameTimeSeconds: string | number;
     inGameTimeMilliseconds: string | number;
@@ -75,6 +78,19 @@ router.get("/leaderboards/:mode", async (request, response) => {
         record.statistics.timeSinceRecordNumber
       );
       record.color = getRank(record.membership).color;
+
+      const actionsPerMinute =
+        (record.statistics.actionsPerformed /
+          record.statistics.timeInMilliseconds) *
+        60000;
+      record.statistics.actionsPerMinuteWhole = addCommasToNumber(
+        Math.floor(actionsPerMinute)
+      );
+      record.statistics.actionsPerMinuteFractional = Math.round(
+        (actionsPerMinute % 1) * 1000
+      )
+        .toString()
+        .padStart(3, "0");
     });
     const mode = _.startCase(request.params.mode);
     response.render("pages/leaderboards", { data: data, mode: mode });

@@ -21,7 +21,12 @@
     </span>
   </td>
   <td title="<%=record.statistics.enemiesCreated.toLocaleString("en-US")%> enemies spawned"><%=record.statistics.enemiesKilled.toLocaleString("en-US")%></td>
-  <td><%=(record.statistics.actionsPerformed / record.statistics.timeInMilliseconds*60000).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3})%></td>
+  <td class="rank__actions-per-minute"><!--
+    --><%=record.statistics.actionsPerMinuteWhole%><!--
+    --><span class="font-size--small"><!--
+      -->.<%=record.statistics.actionsPerMinuteFractional%>
+    </span>
+  </td>
   <td class="rank__score"><%=record.statistics.score.toLocaleString("en-US");%></td>
   <% if (record.statistics.replayID) { %>
     <td><a class="rank__replay-link" href=<%=`https://play.mathematicalbasedefenders.com?replayID=${record.statistics.replayID}`%>>View</a></td>
