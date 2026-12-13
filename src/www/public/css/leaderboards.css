@@ -79,16 +79,15 @@ th {
   width: 25%;
 }
 
-#leaderboards-table .rank__time-since-record {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
+#leaderboards-table .rank__time-since-record
+#leaderboards-table .rank__in-game-time {
   width: 100%;
   box-sizing: border-box;
   border: 0;
 }
 
-#leaderboards-table .rank__time-since-record .font-size--small {
+#leaderboards-table .rank__time-since-record .font-size--small,
+#leaderboards-table .rank__in-game-time .font-size--small {
   font-size: 0.875rem;
 }
 
