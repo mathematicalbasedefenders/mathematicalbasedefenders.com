@@ -79,15 +79,17 @@ th {
   width: 25%;
 }
 
-#leaderboards-table .rank__time-since-record
-#leaderboards-table .rank__in-game-time {
+#leaderboards-table .rank__time-since-record,
+#leaderboards-table .rank__in-game-time,
+#leaderboards-table .rank__actions-per-minute .font-size--small {
   width: 100%;
   box-sizing: border-box;
   border: 0;
 }
 
 #leaderboards-table .rank__time-since-record .font-size--small,
-#leaderboards-table .rank__in-game-time .font-size--small {
+#leaderboards-table .rank__in-game-time .font-size--small,
+#leaderboards-table .rank__actions-per-minute .font-size--small {
   font-size: 0.875rem;
 }
 
