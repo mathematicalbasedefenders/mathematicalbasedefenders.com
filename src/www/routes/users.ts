@@ -124,15 +124,15 @@ async function getData(request: Request) {
     standardRankClass: standardRankClass,
     // new stuff in 0.6.0
     // general
-    timeSinceJoinDate: formatToRelativeTime(timeSinceJoin, 1, false),
+    timeSinceJoinDate: formatToRelativeTime(timeSinceJoin, 1),
     // standard
-    timeSinceStandardBest: formatToRelativeTime(timeSinceStandardPB, 1, false),
+    timeSinceStandardBest: formatToRelativeTime(timeSinceStandardPB, 1),
     formattedStandardBestTime: millisecondsToTime(
       data?.statistics?.personalBestScoreOnStandardSingleplayerMode
         ?.timeInMilliseconds || 0
     ),
     // easy
-    timeSinceEasyBest: formatToRelativeTime(timeSinceEasyPB, 1, false),
+    timeSinceEasyBest: formatToRelativeTime(timeSinceEasyPB, 1),
     formattedEasyBestTime: millisecondsToTime(
       data?.statistics?.personalBestScoreOnEasySingleplayerMode
         ?.timeInMilliseconds || 0

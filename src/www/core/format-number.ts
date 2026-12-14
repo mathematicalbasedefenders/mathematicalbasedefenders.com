@@ -7,7 +7,6 @@ function addCommasToNumber(x: number) {
 function formatToRelativeTime(
   x: number | null,
   precision: number,
-  countYears: boolean
 ) {
   if (x == null) {
     log.warn("Null value given to format a time period. Returning null value.");
