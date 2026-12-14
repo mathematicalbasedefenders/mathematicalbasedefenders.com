@@ -4,17 +4,20 @@
 <head>
   <title>Changelog | Mathematical Base Defenders</title>
   <%- include("../partials/head.ejs") %>
-  <%- include("../partials/slide-down.ejs") %>
-  <!-- <link rel="stylesheet" type="text/css" href="/css/index.css" /> -->
+  <link rel="stylesheet" type="text/css" href="/css/changelog.css" />
 </head>
 
 <body>
   <%- include("../partials/header.ejs") %>
   <main>
-    <div style="padding-bottom: 32px;">
-      <br>
+    <div>
+      <div id="changelog-header">
       <h1>Changelog: <%= data.part %></h1>
-      <p class="text--center-align"><a href="/changelog/website">Website Changelog</a> | <a href="/changelog/game">Game Changelog</a></p>
+      <div class="text--align-right">
+        <a href="/changelog/website">Website Changelog</a>
+        <a href="/changelog/game">Game Changelog</a>
+        </div>
+      </div>
       <hr>
       <%- data.text %>
     </div>

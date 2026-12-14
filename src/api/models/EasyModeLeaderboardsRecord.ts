@@ -11,8 +11,7 @@ interface EasyModeLeaderboardsRecordInterface {
   actionsPerformed: number;
 }
 
-interface EasyModeLeaderboardsRecordModel
-  extends mongoose.Model<EasyModeLeaderboardsRecordInterface> {
+interface EasyModeLeaderboardsRecordModel extends mongoose.Model<EasyModeLeaderboardsRecordInterface> {
   getAll(): Promise<EasyModeLeaderboardsRecordInterface>;
 }
 

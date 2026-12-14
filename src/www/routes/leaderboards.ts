@@ -4,7 +4,8 @@ const fetch = require("node-fetch");
 
 import _ from "lodash";
 import {
-  formatToRelativeTime,
+  addCommasToNumber,
+  formatToLeaderboardsTime,
   millisecondsToTime
 } from "../core/format-number";
 import { apiBaseURL } from "../server";
@@ -14,9 +15,14 @@ interface LeaderboardsRecord {
   color: string;
   statistics: {
     timeInMilliseconds: number;
+    actionsPerformed: number;
+    actionsPerMinuteWhole: string;
+    actionsPerMinuteFractional: string;
     scoreSubmissionDateAndTime: Date | string;
-    time: string;
-    timeSinceRecord: string;
+    inGameTimeSeconds: string | number;
+    inGameTimeMilliseconds: string | number;
+    timeSinceRecordNumber: string | number;
+    timeSinceRecordUnit: string;
   };
 }
 
@@ -46,18 +52,48 @@ router.get("/leaderboards/:mode", async (request, response) => {
 
     const data = responseJSON.data;
     data.map((record: LeaderboardsRecord) => {
-      record.statistics.time = millisecondsToTime(
+      const inGameTime = millisecondsToTime(
         record.statistics.timeInMilliseconds
       );
+
+      record.statistics.inGameTimeSeconds = inGameTime.substring(
+        0,
+        inGameTime.indexOf(".")
+      );
+
+      record.statistics.inGameTimeMilliseconds = inGameTime.substring(
+        inGameTime.indexOf(".") + 1
+      );
+
       const recordSetOn = new Date(
         record.statistics.scoreSubmissionDateAndTime
       ).getTime();
-      record.statistics.timeSinceRecord = formatToRelativeTime(
-        Date.now() - recordSetOn,
-        1,
-        false
+
+      [
+        record.statistics.timeSinceRecordNumber,
+        record.statistics.timeSinceRecordUnit
+      ] = formatToLeaderboardsTime(Date.now() - recordSetOn);
+
+      record.statistics.timeSinceRecordNumber = addCommasToNumber(
+        record.statistics.timeSinceRecordNumber
       );
       record.color = getRank(record.membership).color;
+
+      // ugly!!!
+      const actionsPerMinuteAsString = (
+        (record.statistics.actionsPerformed /
+          record.statistics.timeInMilliseconds) *
+        60000
+      ).toFixed(3);
+
+      record.statistics.actionsPerMinuteWhole = addCommasToNumber(
+        Math.floor(parseInt(actionsPerMinuteAsString))
+      );
+      record.statistics.actionsPerMinuteFractional = actionsPerMinuteAsString
+        .substring(actionsPerMinuteAsString.indexOf(".") + 1)
+
+        .toString()
+        .padStart(3, "0");
     });
     const mode = _.startCase(request.params.mode);
     response.render("pages/leaderboards", { data: data, mode: mode });

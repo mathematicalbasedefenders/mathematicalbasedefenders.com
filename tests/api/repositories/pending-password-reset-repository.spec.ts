@@ -206,10 +206,7 @@ describe("PendingPasswordResetRepository", function () {
       const deletedRecord = await PendingPasswordReset.findById(record._id);
       should.exist(updatedUser);
       (
-        await bcrypt.compare(
-          newPassword,
-          updatedUser?.hashedPassword ?? ""
-        )
+        await bcrypt.compare(newPassword, updatedUser?.hashedPassword ?? "")
       ).should.equal(true);
       should.not.exist(deletedRecord);
     });

@@ -1,40 +1,56 @@
 main h1,
 main h2,
 main h3 {
-  font-weight: normal;
   margin-top: 4px;
   margin-bottom: 4px;
+}
+
+h1 {
+  font-weight: 500;
+}
+
+#leaderboards {
+  max-width: 1024px;
+  width: 80%;
+  margin-top: 8px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#leaderboards-table__container {
+  width: 100%;
+  overflow-x: auto;
+  border-left: 2px solid #000000;
+  border-right: 2px solid #000000;
 }
 
 #leaderboards-table {
   width: 100%;
   overflow-x: auto;
-  border: 2px solid #000000;
   border-collapse: collapse;
 }
 
 #leaderboards-table,
 #leaderboards-table thead tr th,
-.leaderboards__record td {
+#leaderboards-table tbody tr {
   border-top: 2px solid #000000;
   border-bottom: 2px solid #000000;
   border-collapse: collapse;
+}
+
+#leaderboards-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
 }
 
 .rank--unclaimed {
   opacity: 0.5;
 }
 
-#leaderboards-table tr:nth-child(1) {
-  background-color: #ffd700;
-}
-
-#leaderboards-table tr:nth-child(2) {
-  background-color: #c0c0c0;
-}
-
-#leaderboards-table tr:nth-child(3) {
-  background-color: #cd7f32;
+#leaderboards-table tr:hover {
+  background-color: var(--color-background-primary-dark);
 }
 
 th {
@@ -45,7 +61,7 @@ th {
 }
 
 .leaderboards__record td {
-  font-size: 125%;
+  font-size: 1.25rem;
   text-align: center;
   white-space: nowrap;
   padding: 4px;
@@ -70,6 +86,21 @@ th {
   width: 25%;
 }
 
+#leaderboards-table .rank__time-since-record,
+#leaderboards-table .rank__in-game-time,
+#leaderboards-table .rank__enemies,
+#leaderboards-table .rank__actions-per-minute .font-size--small {
+  box-sizing: border-box;
+  border: 0;
+}
+
+#leaderboards-table .rank__time-since-record .font-size--small,
+#leaderboards-table .rank__in-game-time .font-size--small,
+#leaderboards-table .rank__enemies .font-size--small,
+#leaderboards-table .rank__actions-per-minute .font-size--small {
+  font-size: 0.875rem;
+}
+
 .center-align {
   text-align: center;
 }
@@ -77,8 +108,5 @@ th {
 @media only screen and (max-width: 1280px) {
   #leaderboards-table {
     overflow-x: auto;
-    width: 100vw;
-    transform: translateX(-10%);
-    display: block;
   }
 }

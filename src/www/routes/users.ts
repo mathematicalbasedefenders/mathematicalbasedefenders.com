@@ -124,15 +124,15 @@ async function getData(request: Request) {
     standardRankClass: standardRankClass,
     // new stuff in 0.6.0
     // general
-    timeSinceJoinDate: formatToRelativeTime(timeSinceJoin, 1, false),
+    timeSinceJoinDate: formatToRelativeTime(timeSinceJoin, 1),
     // standard
-    timeSinceStandardBest: formatToRelativeTime(timeSinceStandardPB, 1, false),
+    timeSinceStandardBest: formatToRelativeTime(timeSinceStandardPB, 1),
     formattedStandardBestTime: millisecondsToTime(
       data?.statistics?.personalBestScoreOnStandardSingleplayerMode
         ?.timeInMilliseconds || 0
     ),
     // easy
-    timeSinceEasyBest: formatToRelativeTime(timeSinceEasyPB, 1, false),
+    timeSinceEasyBest: formatToRelativeTime(timeSinceEasyPB, 1),
     formattedEasyBestTime: millisecondsToTime(
       data?.statistics?.personalBestScoreOnEasySingleplayerMode
         ?.timeInMilliseconds || 0
@@ -149,14 +149,16 @@ function relativeFormatTimes(data: any) {
     ?.personalBestScoreOnStandardSingleplayerMode?.scoreSubmissionDateAndTime
     ? Date.now() -
       new Date(
-        data.statistics.personalBestScoreOnStandardSingleplayerMode.scoreSubmissionDateAndTime
+        data.statistics.personalBestScoreOnStandardSingleplayerMode
+          .scoreSubmissionDateAndTime
       ).getTime()
     : null;
   const timeSinceEasyPB = data?.statistics
     ?.personalBestScoreOnEasySingleplayerMode?.scoreSubmissionDateAndTime
     ? Date.now() -
       new Date(
-        data.statistics.personalBestScoreOnEasySingleplayerMode.scoreSubmissionDateAndTime
+        data.statistics.personalBestScoreOnEasySingleplayerMode
+          .scoreSubmissionDateAndTime
       ).getTime()
     : null;
   return [timeSinceJoin, timeSinceStandardPB, timeSinceEasyPB];

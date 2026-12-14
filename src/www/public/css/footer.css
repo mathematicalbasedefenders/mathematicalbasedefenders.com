@@ -26,14 +26,11 @@
   flex-direction: row;
   color: var(--color-text-light);
   margin-left: auto;
+  gap: 4px;
 }
 
 #bottom-footer .bottom-footer__link {
   color: var(--color-text-light);
-}
-
-.bottom-footer__social-media > div {
-  padding: 4px;
 }
 
 .bottom-footer__link img {
