@@ -79,16 +79,19 @@ router.get("/leaderboards/:mode", async (request, response) => {
       );
       record.color = getRank(record.membership).color;
 
-      const actionsPerMinute =
+      // ugly!!!
+      const actionsPerMinuteAsString = (
         (record.statistics.actionsPerformed /
           record.statistics.timeInMilliseconds) *
-        60000;
+        60000
+      ).toFixed(3);
+
       record.statistics.actionsPerMinuteWhole = addCommasToNumber(
-        Math.floor(actionsPerMinute)
+        Math.floor(parseInt(actionsPerMinuteAsString))
       );
-      record.statistics.actionsPerMinuteFractional = Math.round(
-        (actionsPerMinute % 1) * 1000
-      )
+      record.statistics.actionsPerMinuteFractional = actionsPerMinuteAsString
+        .substring(actionsPerMinuteAsString.indexOf(".") + 1)
+
         .toString()
         .padStart(3, "0");
     });
