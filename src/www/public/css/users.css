@@ -260,7 +260,6 @@ main > div {
   }
 
   .user-statistics-box__score {
-    flex-direction: column;
     align-items: start;
   }
 }
