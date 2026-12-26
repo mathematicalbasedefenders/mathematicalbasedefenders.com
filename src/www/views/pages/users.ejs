@@ -29,7 +29,7 @@
           <!-- TODO: ??? -->
           <div class="user-statistics-box">
             <h2>General</h2>
-            <p style="margin: 8px 0;" class="text--large text--wide">&nbsp; Level <%=data.level.current.toLocaleString("en-US") || "0"%> </p>
+            <p style="margin: 8px 8px;" class="text--large text--wide">Level <%=data.level.current.toLocaleString("en-US") || "0"%> </p>
             <div class="user-statistics-box__detailed">
               <hr>
               <div class="user-statistics-box__field--detailed">
@@ -57,8 +57,7 @@
             <% if (data.standardBest.score !== null && data.standardBest.score !== undefined) { %>
             <div class="user-statistics-box__score">
               <div>
-                <p style="margin: 8px 0;" class="text--large text--wide">
-                  &nbsp;
+                <p style="margin: 8px 8px;" class="text--large text--wide">
                   <%= data.standardBest.score.toLocaleString("en-US") %>
                 </p>
               </div>
@@ -98,8 +97,7 @@
             <!-- TODO: test me -->
             <div class="user-statistics-box__score">
               <div>
-                <p style="margin: 8px 0;" class="text--large text--wide">
-                  &nbsp;
+                <p style="margin: 8px 8px;" class="text--large text--wide">
                   (never played)
                 </p>
               </div>
@@ -112,8 +110,7 @@
             <% if (data.easyBest.score !== null && data.easyBest.score !== undefined) { %>
             <div class="user-statistics-box__score">
               <div>
-                <p style="margin: 8px 0;" class="text--large text--wide">
-                  &nbsp;
+                <p style="margin: 8px 8px;" class="text--large text--wide">
                   <%= data.easyBest.score.toLocaleString("en-US") %>
                 </p>
               </div>
@@ -153,8 +150,7 @@
             <!-- TODO: test me -->
             <div class="user-statistics-box__score">
               <div>
-                <p style="margin: 8px 0;" class="text--large text--wide">
-                  &nbsp;
+                <p style="margin: 8px 8px;" class="text--large text--wide">
                   (never played)
                 </p>
               </div>
@@ -167,8 +163,7 @@
             <% if (!(data.multiplayer.played === 0 || isNaN(data.multiplayer.played))) { %>
             <div class="user-statistics-box__score">
               <div>
-                <p style="margin: 8px 0;" class="text--large text--wide">
-                  &nbsp;
+                <p style="margin: 8px 8px;" class="text--large text--wide">
                   <%-`${data.multiplayer.played > 0 ? (data.multiplayer.won/data.multiplayer.played*100).toFixed(3) : "0.000"}%` %>
                 </p>
               </div>
@@ -185,8 +180,7 @@
             <!-- TODO: test me -->
             <div class="user-statistics-box__score">
               <div>
-                <p style="margin: 8px 0;" class="text--large text--wide">
-                  &nbsp;
+                <p style="margin: 8px 8px;" class="text--large text--wide">
                   (never played)
                 </p>
               </div>
