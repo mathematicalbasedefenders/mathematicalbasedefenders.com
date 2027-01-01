@@ -37,7 +37,7 @@ describe("Changelog loader", function () {
     );
 
     expect(await load("game")).to.equal("revision 1");
-    time += 5 * 60 * 1000;
+    time += 60 * 60 * 1000;
     expect(await load("game")).to.equal("revision 1");
     expect(await load("game")).to.equal("revision 1");
     expect(calls).to.equal(2);
