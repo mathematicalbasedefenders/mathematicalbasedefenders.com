@@ -25,7 +25,7 @@ export function createChangelogLoader(request = fetch, now = Date.now) {
       );
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       entry.text = await response.text();
-      entry.refreshAt = now() + 5 * 60 * 1000;
+      entry.refreshAt = now() + 60 * 60 * 1000;
     } catch (error) {
       // Keep the last successful text and avoid retrying on every page view.
       entry.refreshAt = now() + 30000;
